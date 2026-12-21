@@ -2,8 +2,9 @@
 Example 5 - Calibration of the threads of an HV bolt (Section 5.1, Fig. 14b and 18).
 Needs Abaqus and a bolt test.
 
-The bolt tests are not part of the repository. Put your own curve in data/, two columns with
-the elongation between head and nut [mm] and the force [N]:
+The curve is read from a csv file with two columns, the elongation between head and nut [mm]
+and the force [N]. The tests of the paper are in data/test_data.xlsx. Copy the two columns of a
+test, change the force from kN to N and stop where the threads strip:
 
     python 05_thread_calibration.py M24 ../data/bolt_M24_HV.csv
 

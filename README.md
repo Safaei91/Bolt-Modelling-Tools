@@ -151,7 +151,7 @@ abaqus_scripts/         scripts that run inside Abaqus, called by hsbolt/abaqus.
     bolt_model.py       bolt, nut and thread link
     odb_status.py       progress of a running bolt analysis
 examples/               one script per step of the paper
-data/                   test curve of coupon BM
+data/                   bolt and coupon tests (Excel) and the curve of coupon BM (csv)
 tests/                  checks of the equations and the stored values
 docs/                   sketches of this page
 legacy/                 first version of the scripts, kept for reference
@@ -167,7 +167,7 @@ Run them from the `examples` folder. Figures and tables are written there.
 | `02_pre_necking_calibration.py` | no | fits the stress-strain law up to necking |
 | `03_post_necking_and_fracture.py` | yes | control stress and reference strain for one mesh size |
 | `04_coupon_checks.py` | yes | reduced against complete coupon, notched coupons |
-| `05_thread_calibration.py` | yes | thread law from a bolt test (needs your test curve) |
+| `05_thread_calibration.py` | yes | thread law from a bolt test (needs a csv curve, e.g. from `data/test_data.xlsx`) |
 | `06_bolt_tension.py` | yes | bolts in pure tension |
 | `07_tension_and_bending.py` | yes | all bolts under tension and bending |
 | `08_mesh_laws.py` | yes | control stress and reference strain against the mesh size |
@@ -347,9 +347,27 @@ differ by less than 1.4 MPa.
 
 ## Data
 
-`data/coupon_BM.csv` is the engineering stress-strain curve of a round coupon machined from an
-M30 HV bolt of grade 10.9. The tests of the bolts, the notched coupons and the flat coupons are
-not included; the scripts that can use them say which file they expect.
+`data/test_data.xlsx` contains the tests of the paper:
+
+| Sheet | Content |
+|---|---|
+| Read me | units, laboratories and what was corrected |
+| Bolts | geometry and main results of 14 bolt tests, HR and HV, M16 to M30 |
+| Coupons | geometry and main results of 49 coupon tests, grades 10.9, S355 and S460 |
+| one sheet per bolt and per coupon label | corrected force-deformation curves with a chart |
+
+The initial slack is removed from the curves. The deformation of the M16 to M24 bolts comes
+from LVDTs between the bearing plates and does not contain the deformation of the machine.
+
+**M27 and M30 bolts:** the measured stiffness of these tests was not reliable. The curves used
+in the paper were adjusted to a stiffness estimated from the M16 to M24 bolts. The workbook
+gives the adjusted and the measured deformation.
+
+The bolts were tested at the University of Naples Federico II (M16 to M24) and the Politehnica
+University of Timisoara (M27 and M30, and all coupons).
+
+`data/coupon_BM.csv` is the engineering stress-strain curve of the first 10.9-BM coupon, as
+the examples read it.
 
 ## First version
 
