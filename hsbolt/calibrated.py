@@ -102,6 +102,12 @@ RUN_OUT = {"M16": 2.5, "M20": 3.2, "M24": 3.8, "M27": 3.8, "M30": 4.5}
 for (_size, _type), _g in BOLTS.items():
     _g["L_taper"] = RUN_OUT[_size]
 
+# Bolts of the tests in data/test_data.xlsx. They are those of Table 2, except for M30: the
+# tested bolts were 105 mm long, the one of Table 2 is 95 mm long. Use this geometry to
+# calibrate the threads or to compare with a test.
+TESTED_BOLTS = dict(BOLTS)
+TESTED_BOLTS[("M30", "HV")] = dict(BOLTS[("M30", "HV")], L_s=62.68, L_t=9.0, L_r=9.74)
+
 # ----------------------------------------------------------------------------
 # Table 3: materials
 # ----------------------------------------------------------------------------

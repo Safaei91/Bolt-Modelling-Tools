@@ -1,9 +1,13 @@
 """Reading and cleaning of experimental curves."""
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from scipy.stats import linregress
 
 from .material import eng_to_true
+
+TEST_DATA = Path(__file__).resolve().parent.parent / "data" / "test_data.xlsx"
 
 
 def read_curve(path, x_col=0, y_col=1, x_scale=1.0, y_scale=1.0):
@@ -14,6 +18,26 @@ def read_curve(path, x_col=0, y_col=1, x_scale=1.0, y_scale=1.0):
         df = pd.read_csv(path, header=None)
     data = df.iloc[:, [x_col, y_col]].apply(pd.to_numeric, errors="coerce").dropna()
     return data.iloc[:, 0].to_numpy() * x_scale, data.iloc[:, 1].to_numpy() * y_scale
+
+
+def read_test(sheet, test, path=TEST_DATA):
+    """
+    Force-deformation curve of one test of the paper, from data/test_data.xlsx.
+
+        read_test("M24 HV", "1")                bolts: sheet and test number
+        read_test("10.9-BM", "10.9-BM-1")       coupons: label and test name
+
+    Returns the deformation [mm] and the force [N]. The curves are already corrected. For the
+    M27 and M30 bolts this is the adjusted deformation, see the sheet "Read me" of the workbook.
+    """
+    df = pd.read_excel(path, sheet_name=sheet, header=None)
+    names = [str(v).replace("Test ", "") for v in df.iloc[4]]
+    if str(test) not in names:
+        raise ValueError("No test %s in sheet %s. Available: %s"
+                         % (test, sheet, ", ".join(n for n in names if n != "nan")))
+    col = names.index(str(test))
+    data = df.iloc[6:, [col, col + 1]].dropna().astype(float)
+    return data.iloc[:, 0].to_numpy(), data.iloc[:, 1].to_numpy() * 1e3
 
 
 def smooth_deformation(x, window=15):

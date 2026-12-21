@@ -166,9 +166,9 @@ Run them from the `examples` folder. Figures and tables are written there.
 | `01_material_laws.py` | no | plots the steel and thread laws with the calibrated values |
 | `02_pre_necking_calibration.py` | no | fits the stress-strain law up to necking |
 | `03_post_necking_and_fracture.py` | yes | control stress and reference strain for one mesh size |
-| `04_coupon_checks.py` | yes | reduced against complete coupon, notched coupons |
-| `05_thread_calibration.py` | yes | thread law from a bolt test (needs a csv curve, e.g. from `data/test_data.xlsx`) |
-| `06_bolt_tension.py` | yes | bolts in pure tension |
+| `04_coupon_checks.py` | yes | reduced against complete coupon, notched coupons against the tests |
+| `05_thread_calibration.py` | yes | thread law from a bolt test |
+| `06_bolt_tension.py` | yes | bolts in pure tension against the tests |
 | `07_tension_and_bending.py` | yes | all bolts under tension and bending |
 | `08_mesh_laws.py` | yes | control stress and reference strain against the mesh size |
 | `09_imperfection.py` | yes | imperfection needed by the reduced coupon model |
@@ -220,7 +220,8 @@ round bars use `fracture_strain_round` and the default `k`.
 **A new bolt**
 
 1. Add the geometry to `BOLTS` in `calibrated.py`, or pass a dictionary with the same keys.
-2. For an HV bolt, run example 05 with your force-deformation curve. The elongation should be
+2. For an HV bolt, run example 05 with your force-deformation curve
+   (`python 05_thread_calibration.py M24 my_test.csv`). The elongation should be
    measured between head and nut; the stroke of the machine contains other deformations.
 3. For an HR bolt only the stiffness is needed: isolate the thread response in the same way
    and use `calibration.thread_stiffness`.
@@ -323,7 +324,9 @@ differ by less than 1.4 MPa.
 
 - The load is monotonic. Preload and cyclic loading are not covered.
 - The thread values belong to the tested bolts: one grade (10.9), sizes M16 to M30, and the
-  grip lengths of Table 2. There are no HR values for M27 and M30.
+  tested lengths. There are no HR values for M27 and M30.
+- The M30 threads were calibrated on a 105 mm long bolt (`TESTED_BOLTS` in `calibrated.py`).
+  Table 2 and the bending analyses use a 95 mm long bolt.
 - After stripping, real HV bolts can recover some force when the threads engage again. The
   model does not reproduce this.
 - Fracture depends on the triaxiality only. The effect of the Lode angle is not included.
@@ -356,7 +359,13 @@ differ by less than 1.4 MPa.
 | Coupons | geometry and main results of 49 coupon tests, grades 10.9, S355 and S460 |
 | one sheet per bolt and per coupon label | corrected force-deformation curves with a chart |
 
-The initial slack is removed from the curves. The deformation of the M16 to M24 bolts comes
+```python
+from hsbolt.testdata import read_test
+
+disp, force = read_test("M24 HV", "1")      # sheet and test; mm and N
+```
+
+The initial slack is removed from the curves, except for the notched coupons. The deformation of the M16 to M24 bolts comes
 from LVDTs between the bearing plates and does not contain the deformation of the machine.
 
 **M27 and M30 bolts:** the measured stiffness of these tests was not reliable. The curves used

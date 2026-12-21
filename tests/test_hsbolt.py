@@ -10,7 +10,7 @@ from hsbolt import calibration as cb
 from hsbolt import fracture as fr
 from hsbolt import material as mt
 from hsbolt.imperfection import imperfect_radius, imperfection_triaxiality
-from hsbolt.testdata import process_coupon, read_curve
+from hsbolt.testdata import process_coupon, read_curve, read_test
 
 GRADES = ["10.9", "S355", "S460"]
 SIZES = ["M16", "M20", "M24", "M27", "M30"]
@@ -176,3 +176,22 @@ def test_post_necking_search_finds_the_minimum():
     mat, history = cb.calibrate_post_necking(
         start, x, y, lambda m: (x, y * (1.0 + (m["sc"] - target) / 400.0)), verbose=False)
     assert abs(mat["sc"] - target) < 0.5 and len(history) <= 12
+
+
+# --- test data ----------------------------------------------------------------------------
+@pytest.mark.parametrize("size, test", [("M16", "50"), ("M20", "122"), ("M24", "1"), ("M27", "B1"), ("M30", "0.3_1t")])
+def test_peak_of_the_bolt_tests_is_the_thread_strength(size, test):
+    disp, force = read_test("%s HV" % size, test)
+    assert disp[0] == 0.0
+    assert np.isclose(force.max(), cal.THREADS[size]["Fu"], rtol=1e-3)
+
+
+def test_workbook_and_csv_hold_the_same_coupon():
+    disp, force = read_test("10.9-BM", "10.9-BM-1")
+    _, stress = read_curve(DATA / "coupon_BM.csv")
+    assert np.isclose(force.max() / (np.pi * 8.0**2 / 4), stress.max(), rtol=1e-4)
+
+
+def test_unknown_test_name():
+    with pytest.raises(ValueError):
+        read_test("M16 HV", "99")
