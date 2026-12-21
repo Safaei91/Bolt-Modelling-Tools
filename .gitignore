@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+
+# output of the examples
+/examples/*.csv
+/examples/*.pdf
+/examples/*.jpg
+
+# Abaqus
+abaqus.rpy*
+*.odb
+*.lck
+*.sta
+*.msg
+*.sim
+*.cae
+*.jnl
+*.rec
