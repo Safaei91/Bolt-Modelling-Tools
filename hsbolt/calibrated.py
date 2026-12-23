@@ -224,7 +224,7 @@ def imperfection_value(length_ratio, gauge_ratio):
     Calibrated for length ratios of 3.1 to 5.6. Longer specimens need a smaller value, see
     IMPERFECTION_BM and example 09.
     """
-    return 0.276 * np.exp(-0.426 * length_ratio) * gauge_ratio**3.03
+    return 0.290 * np.exp(-0.436 * length_ratio) * gauge_ratio**3.09
 
 
 def coupon_imperfection(geometry):
