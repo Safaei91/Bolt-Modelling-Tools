@@ -179,11 +179,13 @@ def test_post_necking_search_finds_the_minimum():
 
 
 # --- test data ----------------------------------------------------------------------------
-@pytest.mark.parametrize("size, test", [("M16", "50"), ("M20", "122"), ("M24", "1"), ("M27", "B1"), ("M30", "0.3_1t")])
-def test_peak_of_the_bolt_tests_is_the_thread_strength(size, test):
+# The link Fu equals the test peak, except M16, whose link was calibrated on the Zonal model.
+@pytest.mark.parametrize("size, test, peak", [("M16", "50", 156.5e3), ("M20", "122", None), ("M24", "1", None),
+                                              ("M27", "B1", None), ("M30", "0.3_1t", None)])
+def test_peak_of_the_bolt_tests_is_the_thread_strength(size, test, peak):
     disp, force = read_test("%s HV" % size, test)
     assert disp[0] == 0.0
-    assert np.isclose(force.max(), cal.THREADS[size]["Fu"], rtol=1e-3)
+    assert np.isclose(force.max(), peak or cal.THREADS[size]["Fu"], rtol=1e-3)
 
 
 def test_workbook_and_csv_hold_the_same_coupon():

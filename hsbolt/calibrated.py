@@ -250,8 +250,12 @@ def coupon_imperfection(geometry):
 # K_HR is the stiffness for HR bolts, where the threads do not strip and the link stays
 # linear. There are no HR tests for M27 and M30.
 THREADS = {
-    "M16": {"K_HR": 487.3e3, "K": 450.8e3, "Fy": 125.6e3, "Fu": 156.5e3, "Delta_u": 0.561,
-            "Ff": 134.1e3, "Delta_f": 0.929, "b1": 14.45, "b2": 13.10, "n2": 1.19},
+    # M16 HV was recalibrated on the Zonal bolt model (Table 4 of the paper): in that model about 2 % of
+    # the force bypasses the link, so the link peaks below the test (152.0 vs 156.5 kN). The procedure of
+    # examples/05 on the uniform model gives K 450.8, Fy 125.6, Fu 156.5, Delta_u 0.561, Ff 134.1,
+    # Delta_f 0.929, b1 14.45, b2 13.10, n2 1.19.
+    "M16": {"K_HR": 487.3e3, "K": 444.5e3, "Fy": 124.4e3, "Fu": 152.0e3, "Delta_u": 0.5424,
+            "Ff": 136.8e3, "Delta_f": 0.8864, "b1": 15.88, "b2": 13.6, "n2": 1.227},
     "M20": {"K_HR": 471.8e3, "K": 507.5e3, "Fy": 215.4e3, "Fu": 265.3e3, "Delta_u": 0.8829,
             "Ff": 251.5e3, "Delta_f": 1.233, "b1": 10.1, "b2": 15.42, "n2": 1.225},
     "M24": {"K_HR": 617.3e3, "K": 529.0e3, "Fy": 284.8e3, "Fu": 385.5e3, "Delta_u": 1.415,
