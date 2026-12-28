@@ -28,10 +28,13 @@ CONTROL_STRAIN_RATIO = 3.0
 # Tools
 # ----------------------------------------------------------------------------
 def curve_error(x, y_test, y_sim):
-    """Eq. 21: squared difference of two curves, divided by the area under the test curve."""
+    """Eq. 21: relative error, the integral of the squared difference of two curves divided by the
+    integral of the squared test curve (dimensionless). The denominator is a constant of the test, so
+    the calibrated parameters are the same as with any other normalisation."""
     x = np.asarray(x, dtype=float)
     dx = np.diff(x, prepend=x[0])
-    return float(np.sum(dx * (np.asarray(y_sim) - np.asarray(y_test))**2) / np.sum(dx * np.asarray(y_test)))
+    y_test = np.asarray(y_test, dtype=float)
+    return float(np.sum(dx * (np.asarray(y_sim) - y_test)**2) / np.sum(dx * y_test**2))
 
 
 def differential_evolution(objective, bounds, pop_size=40, n_gen=100, F=0.8, CR=0.9, seed=1, verbose=False):
